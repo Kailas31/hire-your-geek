@@ -1,0 +1,79 @@
+{% extends "commonbaseuser.html" %}
+{% block content4 %}
+
+<style>
+    #hi.hover{background-color: aqua;}
+</style>
+<!-- <center><h1>Request Form</h1></center> -->
+
+ <!-- contact -->
+ <section class="contact py-5" id="contact">
+    <div class="container pt-md-5 pt-4" id="hi" style="background-color: aliceblue;opacity: 95%; border-radius: 25%;">
+        <div class="title-heading-w3 text-center mx-auto mb-md-5 mb-4 " style="max-width:500px;">
+            <h3 class="title-style"></h3>
+        </div>
+        <div class="main-grid-contact">
+            <div class="row">
+
+                <!-- contact form -->
+                <div class="col-lg-6 content-form-right p-0 order-lg-last order-first " style="align-items: center;margin-left: 450px;justify-content: center;">
+                    <div class="form-w3ls p-5">
+
+                        <H5>coder id:{{ coder.id }} </H5><br><br>
+                        <i
+                        ><img
+                            src="../static/media/{{coder.profile}}"
+                            style="
+                                height: 200px;
+                                width: 200px;
+                                padding-right: 26px;
+                                padding-bottom: 5px;
+                            "
+                    /></i>
+                        <h1 class="mb-4 sec-title-w3">{{ coder.name }}</h1>
+
+                        <div>
+                            <h6>EMAIL:      </h6><p>{{ coder.email }}</p><br>
+                            
+                            <h6>KNOWN LANGUAGES:      </h6><p>{{ coder.lang }}</p><br>
+                            <h6>SKILLS:      </h6><p>{{ coder.skills }}</p><br>
+                            <h6>QUALIFICATION:</h6><br>
+                            <h3><a href="../static/media/{{coder.qualification}}"><input
+                                type="button"
+                                name="submit"
+                                value="view document"
+                                class="btn btn-primary"
+                        /></a></h3>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        var msg="{{msg}}";
+            if(msg!="")
+            {
+                alert(msg);
+            }
+      
+    </script>
+</section>
+<!-- //contact -->
+
+
+
+
+
+
+
+{% if messages %}
+{% for msg in messages %}
+<script>alert('{{msg}}')</script>
+{% endfor %}
+{% endif %}
+
+
+
+{% endblock %}

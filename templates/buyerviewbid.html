@@ -1,0 +1,85 @@
+
+
+
+
+    {% extends 'commonbaseuser.html' %}
+    {% block content4 %}
+    <style>
+        th,td{
+            padding: 10px;
+
+        }
+        th{
+            background-color:steelblue;
+            color: white;
+        }
+        table{
+            margin-bottom: -50px;
+        }
+        </style>
+        <div style="margin: 50px; background-color: beige;opacity:90%">
+            <h1 style="margin: 10px; " align="center">Biddings</h1>
+            <table border="1" style="margin-top: 40px;margin-left: 80px;">
+            <tr>
+              
+                <th>CODER NAME</th>
+                <th>TITLE</th>
+                <th>DESCRIPTION</th>
+                <th>DUE DATE</th>
+                <th>SYNOPSIS</th>
+                <th>AMOUNT</th>
+                <th>STATUS</th>
+                <th>ACTION</th>
+                <th></th>
+
+                
+              
+             
+                {% comment %} <th colspan="2">ACTION</th> {% endcomment %}
+            </tr>
+        
+       {% for d in data %}
+       {% if d.status == "requested" %}
+          <tr style="height: 150px;">   
+           
+            <!-- <td>{{d.rid.rfile}}</td> -->
+            <!-- <td>{{d.12}}</td> -->
+            <td><a href="/buyer_viewcoder?id={{d.cid.id}}"><b>{{d.cid.name}} </b></a> </td>
+            <td><b>{{d.rid.title}}</b></td>
+            <td><b>{{d.rid.desc}}</b></td>
+            <td><b>{{d.duedate}}</b></td>
+           
+           
+           
+
+            <td><a href="../static/media/{{d.rid.rfile}} "style="color:rgb(253, 0, 143)" download>Download synopsis</a></td> 
+            <td><b>{{d.amt}}</b></td>
+       <td><b>{{d.status}}</b></td> 
+         
+       {% comment %}      <td><a href="../static{{d.9}}" download><img src="../static{{d.9}}" download="../static{{d.9}}" height="200px" width="200px"></a></td> 
+       {% endcomment %}
+                 
+               
+             
+                    {% comment %} <td><a href="/adminupdatebuyer?uemail={{d.3}}&&status=1" style="color:green">Approve</a></td> {% endcomment %}
+                 <td><a href="/bidapprove?id={{d.id}}" style="color:rgb(0, 255, 187)">Approve</a></td>
+                 <td><a href="/bidreject?id={{d.id}}" style="color:rgb(253, 80, 0)">Reject</a></td>
+
+        {% endif %}
+          {% endfor %}
+      
+            </table>
+        </div>
+
+
+        </div>
+
+        
+    {% if messages %}
+    {% for msg in messages %}
+    <script>alert('{{msg}}')</script>
+    {% endfor %}
+    {% endif %}
+
+       {% endblock %}
+    
